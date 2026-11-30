@@ -610,5 +610,107 @@
     ],
     "isNew": true,
     "isSample": false
+  },
+  {
+    "id": "NC017",
+    "name": "Black Leopard Print Pyjama Set",
+    "price": 349,
+    "originalPrice": 500,
+    "category": "Sets",
+    "ageRange": "2-12 years",
+    "images": [
+      "assets/products/NC017-1.webp",
+      "assets/products/NC017-2.webp",
+      "assets/products/NC017-3.webp"
+    ],
+    "sizes": [
+      "2Y",
+      "3-4Y",
+      "5-6Y",
+      "7-8Y",
+      "9-10Y",
+      "11-12Y"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "A stylish black and white kids pyjama set featuring an all-over leopard print. The bold animal pattern gives it a fun and trendy everyday look.",
+    "details": [
+      "Soft comfortable fabric",
+      "Black & white base colour",
+      "All-over leopard print",
+      "Relaxed fit for easy movement",
+      "Suitable for everyday lounge and sleepwear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC018",
+    "name": "Navy Geometric Print Pyjama Set",
+    "price": 349,
+    "originalPrice": 500,
+    "category": "Sets",
+    "ageRange": "2-12 years",
+    "images": [
+      "assets/products/NC018-1.webp",
+      "assets/products/NC018-2.webp",
+      "assets/products/NC018-3.webp"
+    ],
+    "sizes": [
+      "2Y",
+      "3-4Y",
+      "5-6Y",
+      "7-8Y",
+      "9-10Y",
+      "11-12Y"
+    ],
+    "colors": [
+      "Navy Blue"
+    ],
+    "description": "A comfortable navy blue kids pyjama set featuring a delicate micro geometric pattern. The neat print creates a smart and relaxed daily style.",
+    "details": [
+      "Soft comfortable fabric",
+      "Navy blue base colour",
+      "All-over micro geometric print",
+      "Relaxed fit for easy movement",
+      "Suitable for everyday lounge and sleepwear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC019",
+    "name": "Dusty Rose Floral Pyjama Set",
+    "price": 349,
+    "originalPrice": 500,
+    "category": "Sets",
+    "ageRange": "2-12 years",
+    "images": [
+      "assets/products/NC019-1.webp",
+      "assets/products/NC019-2.webp",
+      "assets/products/NC019-3.webp"
+    ],
+    "sizes": [
+      "2Y",
+      "3-4Y",
+      "5-6Y",
+      "7-8Y",
+      "9-10Y",
+      "11-12Y"
+    ],
+    "colors": [
+      "Dusty Rose"
+    ],
+    "description": "A charming dusty rose kids pyjama set adorned with an elegant botanical floral print. The soft floral pattern offers a cheerful and cozy everyday look.",
+    "details": [
+      "Soft comfortable fabric",
+      "Dusty rose base colour",
+      "All-over botanical floral print",
+      "Relaxed fit for easy movement",
+      "Suitable for everyday lounge and sleepwear"
+    ],
+    "isNew": true,
+    "isSample": false
   }
 ]
