@@ -7,7 +7,7 @@
     "category": "Sets",
     "ageRange": "2-12 years",
     "images": [
-      "assets/products/combo1.png"
+      "assets/products/combo1.webp"
     ],
     "sizes": [
       "2Y",
@@ -41,7 +41,7 @@
     "category": "Sets",
     "ageRange": "2-12 years",
     "images": [
-      "assets/products/combo2.png"
+      "assets/products/combo2.webp"
     ],
     "sizes": [
       "2Y",
@@ -709,6 +709,296 @@
       "All-over botanical floral print",
       "Relaxed fit for easy movement",
       "Suitable for everyday lounge and sleepwear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCCOMBO3",
+    "name": "Assorted 5 Pcs Combo Frocks",
+    "price": 999,
+    "originalPrice": 1200,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/FrocksAssorted.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Assorted"
+    ],
+    "description": "A value pack of 5 assorted printed kids frocks for girls aged 1 to 3 years. Featuring a mix of charming floral, star, polka dot, and check designs with soft short sleeves and gathered waists.",
+    "details": [
+      "Pack of 5 assorted printed frocks",
+      "Soft comfortable fabric",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure",
+      "Suitable for everyday wear (1-3 years)"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC020",
+    "name": "Cream Poppy Floral Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "description": "A cheerful cream kids frock featuring bold orange-red poppy floral prints with green stems. Designed with short cap sleeves and a gathered waist for comfortable everyday wear.",
+    "details": [
+      "Soft comfortable fabric",
+      "Cream base colour",
+      "Bold orange-red poppy floral print",
+      "Short cap sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC021",
+    "name": "Sky Blue Star Print Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock2.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Light Blue"
+    ],
+    "description": "A sweet sky blue kids frock covered in an all-over cream sketch star print. Finished with contrast cream neckline trim, short sleeves, and a gathered skirt.",
+    "details": [
+      "Soft comfortable fabric",
+      "Sky blue base colour",
+      "All-over cream star print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC022",
+    "name": "Beige Feather Print Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock3.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Beige"
+    ],
+    "description": "An earthy beige kids frock featuring sage green and dark teal feather prints with contrast charcoal neckline trim. Lightweight and comfortable for daily wear.",
+    "details": [
+      "Soft comfortable fabric",
+      "Beige base colour",
+      "Sage green and dark teal feather print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC028",
+    "name": "Pink Polka Dot Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock9.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A charming pastel pink kids frock with an all-over cream polka dot print, contrast cream neckline trim, short sleeves, and a gathered skirt.",
+    "details": [
+      "Soft comfortable fabric",
+      "Pastel pink base colour",
+      "All-over cream polka dot print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC023",
+    "name": "Off-White Red & Pink Floral Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock4.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Off-White"
+    ],
+    "description": "An off-white kids frock adorned with an all-over red and pink floral print and grey foliage, finished with contrast charcoal neckline trim and a gathered skirt.",
+    "details": [
+      "Soft comfortable fabric",
+      "Off-white base colour",
+      "All-over red and pink floral print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC024",
+    "name": "Pink Star Print Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock5.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A pastel pink kids frock featuring an all-over cream sketch star print with contrast cream neckline trim, short sleeves, and a flared gathered skirt.",
+    "details": [
+      "Soft comfortable fabric",
+      "Pastel pink base colour",
+      "All-over cream star print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC025",
+    "name": "Cream Mini Stars & Dots Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock6.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "description": "A cream kids frock printed with mustard gold, grey, and navy mini stars and dots. Styled with contrast dark neckline trim, short sleeves, and a gathered waist.",
+    "details": [
+      "Soft comfortable fabric",
+      "Cream base colour",
+      "All-over mini stars and dots print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC026",
+    "name": "White Yellow Floral Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock7.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "White"
+    ],
+    "description": "A fresh white kids frock featuring bright yellow flowers and green leaves across the skirt and shoulders, crafted with short sleeves and a gathered waist.",
+    "details": [
+      "Soft comfortable fabric",
+      "White base colour",
+      "Bright yellow and green floral print",
+      "Short sleeves with gathered waist",
+      "Back keyhole button closure"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC027",
+    "name": "Pink Checkered Frock",
+    "price": 199,
+    "originalPrice": 250,
+    "category": "Frocks",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/Frock8.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A classic pastel pink and cream checkered kids frock designed with short sleeves, a neat round neckline, and a softly gathered skirt for everyday comfort.",
+    "details": [
+      "Soft comfortable fabric",
+      "Pastel pink and cream check pattern",
+      "Short sleeves with gathered waist",
+      "Relaxed fit for easy movement",
+      "Back keyhole button closure"
     ],
     "isNew": true,
     "isSample": false

@@ -652,6 +652,11 @@
 }
 
 @media (max-width: 600px) {
+  .cart-drawer {
+    width: 80%;
+    max-width: 80vw;
+  }
+
   .product-actions-grid {
     grid-template-columns: 1fr;
     gap: 10px;
