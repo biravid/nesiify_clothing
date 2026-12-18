@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nesiify Clothing — Poster Generator (9:16 &amp; 4:5)</title>
+  <link rel="icon" type="image/webp" href="assets/logo/nesiify_logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --cream: #FAF6EB;
+      --cream-light: #FFFDF9;
+      --olive: #616438;
+      --olive-dark: #4B4E26;
+      --ink: #1E2015;
+      --muted: #65675E;
+      --border: #E8E3D7;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F2EFE6;
+      color: var(--ink);
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    /* Top Control Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream-light);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(30, 32, 21, 0.05);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-brand img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .toolbar-brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .toolbar-brand p {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .control-select:focus {
+      border-color: var(--olive);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-olive {
+      background: var(--olive);
+      color: var(--white);
+    }
+
+    .btn-olive:hover:not(:disabled) {
+      background: var(--olive-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--olive);
+      border: 1.5px solid var(--olive);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--cream);
+    }
+
+    .status-bar {
+      max-width: 1440px;
+      margin: 16px auto 0;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .workspace {
+      max-width: 1440px;
+      margin: 16px auto 48px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .product-section {
+      background: var(--cream-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(30, 32, 21, 0.04);
+    }
+
+    .product-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-id-tag {
+      background: var(--olive);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .product-section-title h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .image-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .image-switcher span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .thumb-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      padding: 2px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--olive);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .posters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .poster-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .poster-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .poster-card-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .poster-card-dims {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Preview scaling wrapper */
+    .preview-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(30, 32, 21, 0.08);
+      background: var(--cream);
+    }
+
+    .preview-frame.reel {
+      width: 324px;   /* 1080 * 0.3 */
+      height: 576px;  /* 1920 * 0.3 */
+    }
+
+    .preview-frame.post {
+      width: 324px;   /* 1080 * 0.3 */
+      height: 405px;  /* 1350 * 0.3 */
+    }
+
+    .preview-scale {
+      transform: scale(0.3);
+      transform-origin: top left;
+    }
+
+    /* =======================================================
+       POSTER CANVAS TEMPLATES (FULL 1080x1920 & 1080x1350)
+       ======================================================= */
+    .poster-canvas {
+      background-color: #FAF6EB;
+      color: #1E2015;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster-canvas.reel {
+      width: 1080px;
+      height: 1920px;
+      padding: 38px 40px 38px;
+    }
+
+    .poster-canvas.post {
+      width: 1080px;
+      height: 1350px;
+      padding: 28px 36px 28px;
+    }
+
+    /* Subtle olive top accent bar */
+    .poster-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: #616438;
+    }
+
+    /* Compact Single-Row Poster Header */
+    .poster-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .poster-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .poster-brand-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .poster-canvas.post .poster-brand-logo {
+      height: 44px;
+    }
+
+    .poster-brand-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1E2015;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .poster-canvas.post .poster-brand-name {
+      font-size: 24px;
+    }
+
+    .poster-brand-sub {
+      font-size: 18px;
+      font-weight: 600;
+      color: #616438;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .poster-canvas.post .poster-brand-sub {
+      font-size: 16px;
+    }
+
+    .poster-header-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poster-link-pill {
+      background: #FAF6EB;
+      color: #616438;
+      border: 2px solid #616438;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poster-canvas.post .poster-link-pill {
+      font-size: 15px;
+      padding: 6px 14px;
+    }
+
+    .poster-badge-pill {
+      background: #616438;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poster-canvas.post .poster-badge-pill {
+      font-size: 16px;
+      padding: 8px 16px;
+    }
+
+    /* Original Unedited Garment Image Container (flush olive border, exact natural aspect ratio) */
+    .poster-image-box {
+      padding: 0;
+      background: transparent;
+      border: 3px solid #616438;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(30, 32, 21, 0.08);
+      flex-shrink: 0;
+      align-self: center;
+      width: 100%;
+    }
+
+    .poster-canvas.reel .poster-image-box {
+      max-height: 1220px;
+      margin: auto 0;
+    }
+
+    .poster-canvas.post .poster-image-box {
+      max-height: 820px;
+      margin: auto 0;
+    }
+
+    .poster-garment-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Product Details Block */
+    .poster-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .poster-canvas.post .poster-info {
+      gap: 8px;
+    }
+
+    .poster-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #65675E;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-canvas.post .poster-meta-strip {
+      font-size: 19px;
+    }
+
+    .poster-meta-strip .poster-sku-pill {
+      background: #EFEAD9;
+      color: #616438;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .poster-title {
+      font-size: 52px;
+      font-weight: 800;
+      color: #1E2015;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .poster-canvas.post .poster-title {
+      font-size: 42px;
+    }
+
+    .poster-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .poster-price {
+      font-size: 72px;
+      font-weight: 800;
+      color: #616438;
+      line-height: 1;
+    }
+
+    .poster-canvas.post .poster-price {
+      font-size: 56px;
+    }
+
+    .poster-original-price {
+      font-size: 36px;
+      font-weight: 600;
+      color: #65675E;
+      text-decoration: line-through;
+    }
+
+    .poster-canvas.post .poster-original-price {
+      font-size: 30px;
+    }
+
+    .poster-discount-tag {
+      background: #1E2015;
+      color: #FAF6EB;
+      font-size: 21px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Footer & WhatsApp Order Badge */
+    .poster-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #E8E3D7;
+    }
+
+    .poster-canvas.post .poster-footer {
+      padding-top: 14px;
+    }
+
+    .whatsapp-badge {
+      background: #616438;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 36px;
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 28px rgba(97, 100, 56, 0.25);
+    }
+
+    .poster-canvas.post .whatsapp-badge {
+      padding: 16px 30px;
+      font-size: 26px;
+    }
+
+    .whatsapp-badge svg {
+      width: 34px;
+      height: 34px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .poster-canvas.post .whatsapp-badge svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .poster-tagline {
+      font-size: 21px;
+      font-weight: 600;
+      color: #65675E;
+      text-align: right;
+    }
+
+    .poster-canvas.post .poster-tagline {
+      font-size: 18px;
+    }
+
+    /* Offscreen export stage */
+    #exportStage {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .error-banner {
+      background: #FDF2F2;
+      border: 1px solid #F5C6CB;
+      color: #A94442;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <img src="assets/logo/nesiify_logo.png" alt="Nesiify Clothing" />
+      <div>
+        <h1>Poster Generator</h1>
+        <p>1080×1920 (9:16 Reel Cover) &amp; 1080×1350 (4:5 Post) • 2× Crisp PNG</p>
+      </div>
+    </div>
+
+    <div class="toolbar-controls">
+      <select id="productFilter" class="control-select" aria-label="Filter by product">
+        <option value="ALL">All Products</option>
+      </select>
+
+      <select id="formatFilter" class="control-select" aria-label="Filter by format">
+        <option value="ALL">Both Formats (9:16 &amp; 4:5)</option>
+        <option value="reel">9:16 Reel Cover (1080×1920)</option>
+        <option value="post">4:5 Post (1080×1350)</option>
+      </select>
+
+      <button id="downloadAllBtn" class="btn btn-olive" type="button">
+        Download Visible PNGs
+      </button>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span id="statusText">Loading products from data/products.json...</span>
+    <span>Palette: Cream #FAF6EB • Olive #616438 • WhatsApp: 7200728383</span>
+  </div>
+
+  <main id="workspace" class="workspace"></main>
+
+  <div id="exportStage" aria-hidden="true"></div>
+
+  <script>
+    const PRODUCTS_URL = 'data/products.json';
+    const WHATSAPP_TEXT = 'WhatsApp Order: 7200728383';
+
+    const workspaceEl = document.getElementById('workspace');
+    const statusTextEl = document.getElementById('statusText');
+    const productFilterEl = document.getElementById('productFilter');
+    const formatFilterEl = document.getElementById('formatFilter');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const exportStageEl = document.getElementById('exportStage');
+
+    let allProducts = [];
+    const selectedImageIndex = {};
+
+    const WHATSAPP_SVG = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.3.38-.43.51-.14.15-.29.31-.12.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+    `;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function computeDiscountPercent(price, originalPrice) {
+      if (!originalPrice || originalPrice <= price) return 0;
+      return Math.round(((originalPrice - price) / originalPrice) * 100);
+    }
+
+    function buildPosterMarkup(product, format, imageSrc) {
+      const isReel = format === 'reel';
+      const discount = computeDiscountPercent(product.price, product.originalPrice);
+      const badgeLabel = product.isNew ? 'New Arrival' : (product.category || 'Kidswear');
+      const sizesText = product.sizes && product.sizes.length
+        ? `${product.sizes[0]} – ${product.sizes[product.sizes.length - 1]}`
+        : (product.ageRange || '2–12 Years');
+      const colorsText = product.colors && product.colors.length
+        ? product.colors.join(', ')
+        : '';
+
+      return `
+        <div class="poster-canvas ${isReel ? 'reel' : 'post'}" data-product-id="${escapeHtml(product.id)}" data-format="${format}">
+          <div class="poster-top-accent"></div>
+
+          <div class="poster-header">
+            <div class="poster-brand-lockup">
+              <img class="poster-brand-logo" src="assets/logo/nesiify_logo.png" alt="Nesiify Clothing" crossorigin="anonymous" />
+              <span class="poster-brand-name">Nesiify Clothing</span>
+              <span class="poster-brand-sub">&bull; Ages ${escapeHtml(product.ageRange || '2-12Y')}</span>
+            </div>
+            <div class="poster-header-badges">
+              <div class="poster-link-pill">Link in Bio &bull; nesiify_clothing</div>
+              <div class="poster-badge-pill">${escapeHtml(badgeLabel)}</div>
+            </div>
+          </div>
+
+          <div class="poster-image-box">
+            <img class="poster-garment-img" src="${escapeHtml(imageSrc)}" alt="${escapeHtml(product.name)}" crossorigin="anonymous" />
+          </div>
+
+          <div class="poster-info">
+            <div class="poster-meta-strip">
+              <span class="poster-sku-pill">${escapeHtml(product.id)}</span>
+              <span>Sizes: ${escapeHtml(sizesText)}</span>
+              ${colorsText ? `<span>&bull;</span><span>${escapeHtml(colorsText)}</span>` : ''}
+            </div>
+
+            <div class="poster-title">${escapeHtml(product.name)}</div>
+
+            <div class="poster-price-row">
+              <span class="poster-price">&#8377;${escapeHtml(product.price)}</span>
+              ${product.originalPrice && product.originalPrice > product.price
+                ? `<span class="poster-original-price">&#8377;${escapeHtml(product.originalPrice)}</span>`
+                : ''}
+              ${discount > 0 ? `<span class="poster-discount-tag">SAVE ${discount}%</span>` : ''}
+            </div>
+          </div>
+
+          <div class="poster-footer">
+            <div class="whatsapp-badge">
+              ${WHATSAPP_SVG}
+              <span>${WHATSAPP_TEXT}</span>
+            </div>
+            <div class="poster-tagline">
+              Comfortable Kids Wear<br />Ages 2–12 Years
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function exportPosterPng(posterElement, filename, buttonEl) {
+      const originalLabel = buttonEl ? buttonEl.textContent : '';
+      if (buttonEl) {
+        buttonEl.disabled = true;
+        buttonEl.textContent = 'Rendering 2× PNG...';
+      }
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const isReel = posterElement.classList.contains('reel');
+        const targetWidth = 1080;
+        const targetHeight = isReel ? 1920 : 1350;
+
+        // Clone into unscaled offscreen stage for exact 1080px capture
+        const clone = posterElement.cloneNode(true);
+        exportStageEl.innerHTML = '';
+        exportStageEl.appendChild(clone);
+
+        // Ensure all images in clone are loaded & decoded
+        const imgs = Array.from(clone.querySelectorAll('img'));
+        await Promise.all(
+          imgs.map((img) => {
+            if (img.complete && img.naturalWidth > 0) {
+              return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+            }
+            return new Promise((resolve) => {
+              img.onload = () => resolve();
+              img.onerror = () => resolve();
+            });
+          })
+        );
+
+        const canvas = await html2canvas(clone, {
+          useCORS: true,
+          scale: 2,
+          width: targetWidth,
+          height: targetHeight,
+          windowWidth: targetWidth,
+          windowHeight: targetHeight,
+          backgroundColor: '#FAF6EB',
+          logging: false
+        });
+
+        exportStageEl.innerHTML = '';
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (err) {
+        console.error('PNG export failed:', err);
+        alert('Failed to export PNG: ' + err.message);
+      } finally {
+        if (buttonEl) {
+          buttonEl.disabled = false;
+          buttonEl.textContent = originalLabel;
+        }
+      }
+    }
+
+    function renderWorkspace() {
+      const productFilter = productFilterEl.value;
+      const formatFilter = formatFilterEl.value;
+
+      const filtered = productFilter === 'ALL'
+        ? allProducts
+        : allProducts.filter((p) => p.id === productFilter);
+
+      const formats = formatFilter === 'ALL' ? ['reel', 'post'] : [formatFilter];
+
+      workspaceEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        workspaceEl.innerHTML = '<div class="error-banner">No products match the selected filter.</div>';
+        return;
+      }
+
+      filtered.forEach((product) => {
+        const imgIdx = selectedImageIndex[product.id] || 0;
+        const images = Array.isArray(product.images) && product.images.length
+          ? product.images
+          : ['assets/logo/nesiify_logo.png'];
+        const activeImg = images[imgIdx] || images[0];
+
+        const section = document.createElement('section');
+        section.className = 'product-section';
+
+        const headerHtml = `
+          <div class="product-section-header">
+            <div class="product-section-title">
+              <span class="product-id-tag">${escapeHtml(product.id)}</span>
+              <h2>${escapeHtml(product.name)}</h2>
+            </div>
+            ${images.length > 1 ? `
+              <div class="image-switcher">
+                <span>Garment Photo:</span>
+                ${images.map((src, idx) => `
+                  <button type="button" class="thumb-btn ${idx === imgIdx ? 'active' : ''}" data-pid="${escapeHtml(product.id)}" data-idx="${idx}" title="Use image ${idx + 1}">
+                    <img src="${escapeHtml(src)}" alt="${escapeHtml(product.name)} photo ${idx + 1}" />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        const postersHtml = `
+          <div class="posters-row">
+            ${formats.map((fmt) => {
+              const isReel = fmt === 'reel';
+              const label = isReel ? '9:16 Reel Cover' : '4:5 Post';
+              const dims = isReel ? '1080 × 1920 px' : '1080 × 1350 px';
+              const suffix = isReel ? '9x16_reel' : '4x5_post';
+              const filename = `${product.id}_${suffix}.png`;
+
+              return `
+                <div class="poster-card">
+                  <div class="poster-card-meta">
+                    <div>
+                      <div class="poster-card-label">${label}</div>
+                      <div class="poster-card-dims">${dims}</div>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-olive download-single-btn"
+                      data-filename="${escapeHtml(filename)}"
+                    >
+                      Download PNG
+                    </button>
+                  </div>
+                  <div class="preview-frame ${fmt}">
+                    <div class="preview-scale">
+                      ${buildPosterMarkup(product, fmt, activeImg)}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        section.innerHTML = headerHtml + postersHtml;
+        workspaceEl.appendChild(section);
+      });
+
+      // Dynamically size each poster image box to match exact natural aspect ratio with zero gap
+      workspaceEl.querySelectorAll('.poster-garment-img').forEach((img) => {
+        const applyFraming = () => {
+          if (!img.naturalWidth || !img.naturalHeight) return;
+          const ratio = img.naturalWidth / img.naturalHeight;
+          const box = img.closest('.poster-image-box');
+          const canvas = img.closest('.poster-canvas');
+          if (!box || !canvas) return;
+
+          const isReel = canvas.classList.contains('reel');
+          const innerWidth = isReel ? 1000 : 1008;
+          const maxHeight = isReel ? 1220 : 820;
+
+          box.classList.remove('is-landscape', 'is-portrait');
+          box.classList.add(ratio >= 1.15 ? 'is-landscape' : 'is-portrait');
+          box.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+
+          if (innerWidth / ratio <= maxHeight) {
+            box.style.width = '100%';
+            box.style.height = `${Math.round(innerWidth / ratio)}px`;
+          } else {
+            box.style.width = `${Math.round(maxHeight * ratio)}px`;
+            box.style.height = `${maxHeight}px`;
+          }
+        };
+
+        if (img.complete && img.naturalWidth > 0) {
+          applyFraming();
+        } else {
+          img.addEventListener('load', applyFraming, { once: true });
+        }
+      });
+
+      // Bind image switcher buttons
+      workspaceEl.querySelectorAll('.thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-pid');
+          const idx = Number(btn.getAttribute('data-idx'));
+          selectedImageIndex[pid] = idx;
+          renderWorkspace();
+        });
+      });
+
+      // Bind single Download PNG buttons
+      workspaceEl.querySelectorAll('.download-single-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.poster-card');
+          const posterEl = card.querySelector('.poster-canvas');
+          const filename = btn.getAttribute('data-filename');
+          exportPosterPng(posterEl, filename, btn);
+        });
+      });
+
+      const posterCount = filtered.length * formats.length;
+      statusTextEl.textContent = `Showing ${filtered.length} product(s) • ${posterCount} poster(s) ready`;
+    }
+
+    async function downloadAllVisible() {
+      const buttons = Array.from(workspaceEl.querySelectorAll('.download-single-btn'));
+      if (!buttons.length) return;
+
+      downloadAllBtn.disabled = true;
+      const originalText = downloadAllBtn.textContent;
+
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        const card = btn.closest('.poster-card');
+        const posterEl = card.querySelector('.poster-canvas');
+        const filename = btn.getAttribute('data-filename');
+        downloadAllBtn.textContent = `Downloading ${i + 1} / ${buttons.length}...`;
+        await exportPosterPng(posterEl, filename, btn);
+        await new Promise((r) => setTimeout(r, 250));
+      }
+
+      downloadAllBtn.disabled = false;
+      downloadAllBtn.textContent = originalText;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(PRODUCTS_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${PRODUCTS_URL}`);
+        allProducts = await res.json();
+
+        allProducts.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = `${p.id} — ${p.name}`;
+          productFilterEl.appendChild(opt);
+        });
+
+        renderWorkspace();
+      } catch (err) {
+        console.error(err);
+        statusTextEl.textContent = 'Error loading products';
+        workspaceEl.innerHTML = `
+          <div class="error-banner">
+            Could not load <code>${PRODUCTS_URL}</code>. Make sure you are serving this page over HTTP (e.g. <code>node server.js</code>).<br />
+            Error: ${escapeHtml(err.message)}
+          </div>
+        `;
+      }
+    }
+
+    productFilterEl.addEventListener('change', renderWorkspace);
+    formatFilterEl.addEventListener('change', renderWorkspace);
+    downloadAllBtn.addEventListener('click', downloadAllVisible);
+
+    init();
+  </script>
+</body>
+</html>
