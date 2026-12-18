@@ -25,7 +25,8 @@ const SITE_CONFIG = {
     "T-Shirts",
     "Pyjamas",
     "Shorts",
-    "Sets"
+    "Sets",
+    "Frocks"
   ],
 
   // Primary WhatsApp Business Contact (Placeholder until real phone is provided)
