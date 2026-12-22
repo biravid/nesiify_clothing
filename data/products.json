@@ -1002,5 +1002,239 @@
     ],
     "isNew": true,
     "isSample": false
+  },
+  {
+    "id": "NC020-SET",
+    "name": "Pink Puppy Stars Pyjama Set",
+    "price": 349,
+    "originalPrice": 500,
+    "category": "Sets",
+    "ageRange": "2-12 years",
+    "images": [
+      "assets/products/NC020-1.webp",
+      "assets/products/NC020-2.webp"
+    ],
+    "sizes": [
+      "2Y",
+      "3-4Y",
+      "5-6Y",
+      "7-8Y",
+      "9-10Y",
+      "11-12Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A cheerful pink kids T-shirt and pyjama set featuring playful cartoon puppy and star prints across the fabric. Soft, breathable, and comfortable for everyday wear and lounging.",
+    "details": [
+      "Soft comfortable fabric",
+      "Pink base colour",
+      "All-over cartoon puppy and star print",
+      "Relaxed fit for easy movement",
+      "Suitable for everyday lounge and casual wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NC021-SET",
+    "name": "Maroon Grid Hearts Pyjama Set",
+    "price": 349,
+    "originalPrice": 500,
+    "category": "Sets",
+    "ageRange": "2-12 years",
+    "images": [
+      "assets/products/NC021-1.webp",
+      "assets/products/NC021-2.webp"
+    ],
+    "sizes": [
+      "2Y",
+      "3-4Y",
+      "5-6Y",
+      "7-8Y",
+      "9-10Y",
+      "11-12Y"
+    ],
+    "colors": [
+      "Maroon"
+    ],
+    "description": "A stylish maroon kids T-shirt and pyjama set featuring a crisp grid check pattern accented with sweet pink mini hearts. Designed for cozy all-day comfort.",
+    "details": [
+      "Soft comfortable fabric",
+      "Maroon base colour",
+      "Grid check with pink mini heart print",
+      "Relaxed fit for easy movement",
+      "Suitable for everyday lounge and sleepwear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP01",
+    "name": "Lavender Floral Ribbed Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP01-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "Lavender"
+    ],
+    "description": "A charming sleeveless ribbed peplum top and matching shorts set in soft off-white with delicate lavender floral prints and contrast lavender trim.",
+    "details": [
+      "Soft ribbed cotton-blend fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "Lavender floral all-over print",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP02",
+    "name": "White Yellow Floral Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP02-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "White"
+    ],
+    "description": "A bright white sleeveless peplum top and matching shorts set featuring bold yellow botanical floral prints with fresh green leaves.",
+    "details": [
+      "Soft breathable fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "Yellow and green botanical floral print",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP03",
+    "name": "Pink Striped Blue Floral Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP03-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A sweet pastel pink and cream striped sleeveless peplum top and matching shorts set adorned with dainty blue floral medallion prints.",
+    "details": [
+      "Soft comfortable fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "Pastel pink stripes with blue floral motifs",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP04",
+    "name": "Cream Poppy Floral Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP04-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "description": "A cream sleeveless peplum top and matching shorts set featuring vibrant red and pink poppy florals with charcoal stems and contrast charcoal trim.",
+    "details": [
+      "Soft comfortable fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "Red and pink poppy floral print",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP05",
+    "name": "Pink Striped Hearts Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP05-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "description": "A playful pink and white striped sleeveless peplum top and matching shorts set sprinkled with tiny red heart prints and crisp white trim.",
+    "details": [
+      "Soft comfortable fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "Pink stripes with mini heart print",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
+  },
+  {
+    "id": "NCPEP06",
+    "name": "Beige Teddy Print Peplum Set",
+    "price": 99,
+    "originalPrice": 200,
+    "category": "Peplum",
+    "ageRange": "1-3 years",
+    "images": [
+      "assets/products/NCPEP06-1.webp"
+    ],
+    "sizes": [
+      "1Y",
+      "2Y"
+    ],
+    "colors": [
+      "Beige"
+    ],
+    "description": "A cozy beige sleeveless peplum top and matching shorts set featuring an adorable all-over teddy bear face print for a cute everyday look.",
+    "details": [
+      "Soft comfortable fabric",
+      "Sleeveless peplum top with back keyhole button",
+      "Matching elastic-waist shorts",
+      "All-over cute teddy bear print",
+      "Suitable for warm-weather everyday wear"
+    ],
+    "isNew": true,
+    "isSample": false
   }
 ]
